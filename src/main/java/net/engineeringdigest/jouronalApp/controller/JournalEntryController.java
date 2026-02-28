@@ -1,0 +1,40 @@
+package net.engineeringdigest.jouronalApp.controller;
+
+import net.engineeringdigest.jouronalApp.controller.entity.JournalEntry;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+@RestController
+@RequestMapping("/journal")
+public class JournalEntryController {
+    private Map<Long, JournalEntry>journalEntries= new HashMap<>();
+@GetMapping
+    public List<JournalEntry>getAll(){
+        return new ArrayList<>(journalEntries.values());
+
+    }
+    @PostMapping boolean createEntry(@RequestBody JournalEntry myEntry){
+    journalEntries.put(myEntry.getId(), myEntry);
+    return true;
+
+    }
+    @GetMapping("id/{myId}")
+    public JournalEntry getJournalEntryId(@PathVariable Long myId){
+    return journalEntries.get(myId);
+    }
+    @DeleteMapping("id/{myId}")
+    public JournalEntry deleteJournalEntryBtId(@PathVariable Long myId){
+    return journalEntries.remove(myId);
+    }
+
+    public JournalEntry updateJournalById(@PathVariable Long id, @RequestBody JournalEntry myEntry){
+    return journalEntries.put(id,myEntry);
+    }
+
+
+
+}
